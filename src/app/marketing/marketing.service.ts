@@ -5,12 +5,15 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class MarketingService {
-
-  private apiUrl = 'http://localhost:3000/marketing';
+  private apiUrl = 'https://api.example.com/marketing';
 
   constructor(private http: HttpClient) { }
 
-  getMarketingServices(): any {
-    return this.http.get(this.apiUrl);
+  getMarketingData(): any {
+    return this.http.get(`${this.apiUrl}/data`);
+  }
+
+  getFilteredMarketingData(filterData: any): any {
+    return this.http.post(`${this.apiUrl}/filtered-data`, filterData);
   }
 }

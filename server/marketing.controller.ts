@@ -1,16 +1,17 @@
-import { Request, Response } from 'express';
-import MarketingModel from './marketing.model';
+import { Controller, Get, Query } from '@nestjs/common';
+import { MarketingService } from './marketing.service';
 
-const marketingModel = new MarketingModel();
+@Controller('marketing')
+export class MarketingController {
+  constructor(private marketingService: MarketingService) {}
 
-export default {
-  getMarketingServices: async (req: Request, res: Response) => {
-    try {
-      const marketingServices = await marketingModel.getMarketingServices();
-      res.send(marketingServices);
-    } catch (error) {
-      console.error(error);
-      res.status(500).send('Error al obtener servicios de marketing');
-    }
+  @Get('services')
+  getServices(): any[] {
+    return this.marketingService.getServices();
   }
-};
+
+  @Get('services/by-category')
+  getServicesByCategory(@Query('category') category: string): any[] {
+    return this.marketingService.getServicesByCategory(category);
+  }
+}

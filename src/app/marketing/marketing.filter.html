@@ -1,0 +1,11 @@
+<div class="filter-container">
+  <form [formGroup]="filterForm" (ngSubmit)="onFilterSubmit()">
+    <label for="category">Categoría:</label>
+    <select formControlName="category">
+      <option value="">Todos</option>
+      <option value="category1">Categoría 1</option>
+      <option value="category2">Categoría 2</option>
+    </select>
+    <button type="submit">Filtrar</button>
+  </form>
+</div>
