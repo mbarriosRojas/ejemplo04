@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MarketingService } from './marketing.service';
-import { MarketingFilterComponent } from './marketing.filter';
+import { BlogComponent } from '../blog/blog.component';
 
 @Component({
   selector: 'app-marketing',
@@ -8,19 +7,11 @@ import { MarketingFilterComponent } from './marketing.filter';
   styleUrls: ['./marketing.component.css']
 })
 export class MarketingComponent implements OnInit {
-  marketingData: any[];
 
-  constructor(private marketingService: MarketingService) { }
+  constructor() { }
 
   ngOnInit(): void {
-    this.marketingService.getMarketingData().subscribe(data => {
-      this.marketingData = data;
-    });
   }
 
-  onFilterSubmit(filterData: any): void {
-    this.marketingService.getFilteredMarketingData(filterData).subscribe(data => {
-      this.marketingData = data;
-    });
-  }
+  // Integrar la funcionalidad de publicación de artículos de blog
 }
