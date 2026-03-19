@@ -1,13 +1,9 @@
-import express, { Request, Response } from 'express';
-import marketingController from './marketing.controller';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
 
-const app = express();
-const port = 3000;
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  await app.listen(3000);
+}
 
-app.use(express.json());
-
-app.get('/marketing', marketingController.getMarketingServices);
-
-app.listen(port, () => {
-  console.log(`Servidor escuchando en el puerto ${port}`);
-});
+bootstrap();

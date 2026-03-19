@@ -5,15 +5,16 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class MarketingService {
-  private apiUrl = 'https://api.example.com/marketing';
 
   constructor(private http: HttpClient) { }
 
-  getMarketingData(): any {
-    return this.http.get(`${this.apiUrl}/data`);
+  getServices() {
+    return this.http.get('https://example.com/api/services');
   }
 
-  getFilteredMarketingData(filterData: any): any {
-    return this.http.post(`${this.apiUrl}/filtered-data`, filterData);
+  // Agregar lógica para la suscripción y recepción de notificaciones
+  subscribeToNotifications() {
+    return this.http.post('https://example.com/api/notifications/subscribe', {});
   }
+
 }
